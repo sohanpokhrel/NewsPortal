@@ -30,4 +30,14 @@ class Category extends Model
     {
         return $this->hasMany(SectionAd::class);
     }
+
+    /**
+     * Get all of the fixed_ads for the Category
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function fixed_ads(): HasMany
+    {
+        return $this->hasMany(FixedAd::class);
+    }
 }

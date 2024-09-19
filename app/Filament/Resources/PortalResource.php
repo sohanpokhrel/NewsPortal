@@ -6,6 +6,7 @@ use App\Filament\Resources\PortalResource\Pages;
 use App\Filament\Resources\PortalResource\RelationManagers;
 use App\Models\Portal;
 use Filament\Forms;
+use Filament\Forms\Components\Section;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
@@ -31,7 +32,6 @@ class PortalResource extends Resource
                     ->maxLength(255),
                 Forms\Components\FileUpload::make('image')
                     ->label('Logo')
-                    ->image()
                     ->required(),
                 Forms\Components\TextInput::make('email')
                     ->email()

@@ -6,6 +6,7 @@ use App\Filament\Resources\PostResource\Pages;
 use App\Filament\Resources\PostResource\RelationManagers;
 use App\Models\Post;
 use Filament\Forms;
+use Filament\Forms\Components\Section;
 use Filament\Forms\Form;
 use Filament\Forms\Set;
 use Filament\Resources\Resource;
@@ -70,6 +71,15 @@ class PostResource extends Resource
                         'Inactive' => 'Inactive',
                     ])
                     ->default('Inactive'),
+                Section::make('SEO')
+                    ->schema([
+                        Forms\Components\RichEditor::make('meta_keyword')
+                            ->columnSpanFull()
+                            ->default(null),
+                        Forms\Components\RichEditor::make('meta_description')
+                            ->columnSpanFull()
+                            ->default(null),
+                    ])
             ]);
     }
 
