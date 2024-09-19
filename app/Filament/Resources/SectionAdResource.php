@@ -29,15 +29,16 @@ class SectionAdResource extends Resource
                     ->required()
                     ->maxLength(255),
                 Forms\Components\FileUpload::make('image')
-                    ->image()
                     ->required(),
-                Forms\Components\TextInput::make('placement')
+                Forms\Components\Select::make('category_id')
+                    ->relationship('category', 'title')
+                    ->required(),
+                Forms\Components\Select::make('status')
                     ->required()
-                    ->maxLength(255)
-                    ->default('Null'),
-                Forms\Components\TextInput::make('status')
-                    ->required()
-                    ->maxLength(255)
+                    ->options([
+                        'Active' => 'Active',
+                        'Inactive' => 'Inactive',
+                    ])
                     ->default('Inactive'),
             ]);
     }
@@ -49,8 +50,9 @@ class SectionAdResource extends Resource
                 Tables\Columns\TextColumn::make('title')
                     ->searchable(),
                 Tables\Columns\ImageColumn::make('image'),
-                Tables\Columns\TextColumn::make('placement')
-                    ->searchable(),
+                Tables\Columns\TextColumn::make('category.title')
+                    ->numeric()
+                    ->sortable(),
                 Tables\Columns\TextColumn::make('status')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('created_at')

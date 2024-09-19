@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->string('image');
-            $table->string('placement')->default('Null');
+            $table->foreignId('category_id')->constrained()->cascadeOnDelete();
             $table->string('status')->default('Inactive');
             $table->timestamps();
         });
