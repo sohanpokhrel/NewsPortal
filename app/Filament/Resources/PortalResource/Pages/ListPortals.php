@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\PortalResource\Pages;
 
 use App\Filament\Resources\PortalResource;
+use App\Models\Portal;
 use Filament\Actions;
 use Filament\Resources\Pages\ListRecords;
 
@@ -12,8 +13,14 @@ class ListPortals extends ListRecords
 
     protected function getHeaderActions(): array
     {
-        return [
-            Actions\CreateAction::make(),
-        ];
+        if (Portal::count() < 0) {
+            return [
+                Actions\CreateAction::make(),
+            ];
+        }
+        else {
+            return [
+            ];
+        }
     }
 }

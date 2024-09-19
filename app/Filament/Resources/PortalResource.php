@@ -18,6 +18,8 @@ class PortalResource extends Resource
     protected static ?string $model = Portal::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-globe-alt';
+    protected static ?string $navigationGroup = 'Settings';
+    protected static ?int $navigationSort = 1;
     protected static ?string $navigationLabel = 'Portal';
 
     public static function form(Form $form): Form

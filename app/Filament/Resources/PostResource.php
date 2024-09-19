@@ -19,7 +19,10 @@ class PostResource extends Resource
 {
     protected static ?string $model = Post::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationIcon = 'heroicon-o-newspaper';
+    protected static ?string $navigationGroup = 'News Manager';
+    protected static ?int $navigationSort = 3;
+    protected static ?string $navigationLabel = 'News';
 
     public static function form(Form $form): Form
     {
