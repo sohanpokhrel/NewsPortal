@@ -13,6 +13,10 @@ return new class extends Migration
     {
         Schema::create('seos', function (Blueprint $table) {
             $table->id();
+            $table->string('title');
+            $table->longText('meta_keyword');
+            $table->longText('meta_description');
+            $table->string('image')->nullable();
             $table->timestamps();
         });
     }
