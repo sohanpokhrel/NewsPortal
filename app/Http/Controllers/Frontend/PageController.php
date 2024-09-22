@@ -10,6 +10,6 @@ class PageController extends BaseController
     //
     public function home()
     {
-        return view('index');
+        return view('frontend.index');
     }
 }

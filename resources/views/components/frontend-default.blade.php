@@ -6,12 +6,17 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>{{$portal->title ?? 'News Portal'}}</title>
     @vite(['resources/css/app.css','resources/js/app.js'])
-    <link rel="stylesheet" href="./css/main.css">
+    <style>
+        .container{
+            width: 86%;
+            margin: auto;
+        }
+    </style>
 </head>
 <body>
 
     <header>
-
+        <x-frontend-navbar/>
     </header>
 
     <main>
