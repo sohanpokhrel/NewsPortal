@@ -6,12 +6,15 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>{{$portal->name ?? 'ggggg'}}</title>
     @vite(['resources/css/app.css','resources/js/app.js'])
+    <link rel="stylesheet" href="/frontned/css/style.css">
+
     <style>
         .container{
-            width: 86%;
+            width: 85%;
             margin: auto;
         }
     </style>
+
 </head>
 <body>
 
