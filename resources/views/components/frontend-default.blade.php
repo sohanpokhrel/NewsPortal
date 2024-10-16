@@ -10,7 +10,7 @@
 
     <style>
         .container{
-            width: 85%;
+            width: 90%;
             margin: auto;
         }
     </style>
