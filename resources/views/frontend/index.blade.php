@@ -1,5 +1,99 @@
 <x-frontend-default>
     <section>
+        <div class="container pt-4 pb-5 lg:flex lg:gap-5">
+            <div>
+                <a href="">
+                    <img class="lg:h-[370px] rounded-xl lg:w-[900px]" src="{{ Storage::url($mainImage->image) }}"
+                        alt="Hero Image">
+                    <h1 class="pt-2 text-xl font-semibold lg:text-2xl lg:pt-1">{{ $mainImage->title }}</h1>
 
+                    {{-- Ads  --}}
+                    @php
+                        $trendingCategory = $AllCategories->where('slug', 'trending')->first();
+
+                        $ad = $SectionAds->where('category_id', $trendingCategory->id ?? null)->first();
+                    @endphp
+
+                    @if ($ad)
+                        <img class="py-5" src="{{ Storage::url($ad->image) }}" alt="Trending Ad">
+                    @endif
+
+
+                    <div class="pt-3 default-text">
+                        @php
+                            $description = $mainImage->description;
+
+                            preg_match_all('/(?:<[^>]+>|[^<>\s]+)/', $description, $matches);
+                            $words = $matches[0];
+
+                            $truncated = '';
+                            for ($i = 0; $i < min(16, count($words)); $i++) {
+                                $truncated .= ($i > 0 ? ' ' : '') . $words[$i];
+                            }
+
+                            $finalOutput = count($words) > 16 ? $truncated . '...' : $description;
+                        @endphp
+
+                        <p>{!! $finalOutput !!}</p>
+                    </div>
+
+
+                </a>
+
+                <div class="pt-5">
+                    <div class="space-y-1 lg:space-y-0 lg:gap-4 lg:grid-cols-2 lg:grid">
+                        @foreach ($newses->slice(1, 4) as $news)
+                            <a href="" class="flex gap-1 pt-2 lg:gap-2 lg:pt-5">
+                                <img class="w-[130px] h-[100px] rounded-s-lg" src="{{ Storage::url($news->image) }}"
+                                    alt="Image">
+                                <div>
+                                    <h1 class="text-lg font-bold default-text">{{ $news->title }}</h1>
+                                    <div class="flex gap-2 pt-3">
+                                        <i class="fa-solid fa-calendar-days"></i>
+                                        <h3 class="text-xs font-semibold default-text">
+                                            {{ nepalidate($news->created_at) }}</h3>
+                                    </div>
+                                </div>
+                            </a>
+                        @endforeach
+                    </div>
+
+                </div>
+            </div>
+
+            <div>
+                <div class="py-4 lg:py-0">
+                    <div class="flex items-center h-11 pr-[300px] bg-[#e9e9e9]">
+                        <div class="w-1 h-full mr-2 bg-black"></div>
+                        <h1 class="text-lg font-bold text-black">ट्रेन्डिङ</h1>
+                    </div>
+                </div>
+
+                <div class="space-y-1 lg:space-y-0 ">
+                    @foreach ($newses->slice(1, 5) as $news)
+                        <a href="" class="flex gap-1 pt-2 lg:gap-2 lg:pt-5">
+                            <img class="w-[150px] h-[100px] rounded-s-lg" src="{{ Storage::url($news->image) }}"
+                                alt="Image">
+                            <div>
+                                <h1 class="font-bold default-text">{{ $news->title }}</h1>
+                                <div class="flex gap-2 pt-3">
+                                    <i class="fa-solid fa-calendar-days"></i>
+                                    <h3 class="text-sm font-semibold default-text">
+                                        {{ nepalidate($news->created_at) }}</h3>
+                                </div>
+                            </div>
+                        </a>
+                    @endforeach
+                </div>
+            </div>
+        </div>
     </Section>
+
+    <section>
+        <div class="container">
+            @foreach ($AllCategories as $category)
+                
+            @endforeach
+        </div>
+    </section>
 </x-frontend-default>

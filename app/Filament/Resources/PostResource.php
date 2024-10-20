@@ -75,9 +75,11 @@ class PostResource extends Resource
                     ->schema([
                         Forms\Components\RichEditor::make('meta_keyword')
                             ->columnSpanFull()
+                            ->required()
                             ->default(null),
                         Forms\Components\RichEditor::make('meta_description')
                             ->columnSpanFull()
+                            ->required()
                             ->default(null),
                     ])
             ]);
