@@ -1,4 +1,4 @@
-<nav>
+<nav class="sticky top-0 z-50">
     <div class="container flex items-center justify-between pt-1 pb-2 md:pb-3">
         <div class="flex items-center">
             <div>

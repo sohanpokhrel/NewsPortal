@@ -18,14 +18,23 @@ class PageController extends BaseController
     }
 
     public function categoryShow($slug)
-    {       
+    {
         $category = Category::where('slug', $slug)->first();
         $posts = $category->posts()->orderBy('id', 'desc')->paginate(10);
 
         if (!$category) {
             abort(404);
         }
-        
+
         return view('frontend.categoryShow', compact('category', 'posts'));
+    }
+
+    public function postShow($id)
+    {
+        $news = Post::find($id);
+        if (!$news) {
+            abort(404);
+        }
+        return view('frontend.postShow', compact('news'));
     }
 }

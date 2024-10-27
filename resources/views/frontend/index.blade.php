@@ -2,7 +2,7 @@
     <section>
         <div class="container pt-4 pb-5 lg:flex lg:gap-5">
             <div>
-                <a href="">
+                <a href="{{ route('postShow', $mainImage->id) }}">
                     <img class="lg:h-[370px] rounded-xl lg:w-[900px]" src="{{ Storage::url($mainImage->image) }}"
                         alt="Hero Image">
                     <h1 class="pt-2 text-xl font-semibold lg:text-2xl lg:pt-1">{{ $mainImage->title }}</h1>
@@ -41,16 +41,16 @@
 
                 <div class="pt-5">
                     <div class="space-y-1 lg:space-y-0 lg:gap-4 lg:grid-cols-2 lg:grid">
-                        @foreach ($newses->slice(7, 4) as $news)
-                            <a href="" class="flex gap-1 pt-2 lg:gap-2 lg:pt-5 hover:shadow-xl">
-                                <img class="w-[130px] h-[100px] rounded-s-lg" src="{{ Storage::url($news->image) }}"
+                        @foreach ($newses->slice(7, 4) as $post)
+                            <a href="{{ route('postShow', $post->id) }}" class="flex gap-1 pt-2 lg:gap-2 lg:pt-5 hover:shadow-xl">
+                                <img class="w-[130px] h-[100px] rounded-s-lg" src="{{ Storage::url($post->image) }}"
                                     alt="Image">
                                 <div>
-                                    <h1 class="text-lg font-bold default-text">{{ $news->title }}</h1>
+                                    <h1 class="text-lg font-bold default-text">{{ $post->title }}</h1>
                                     <div class="flex gap-2 pt-3">
                                         <i class="fa-solid fa-calendar-days"></i>
                                         <h3 class="text-xs font-semibold default-text">
-                                            {{ nepalidate($news->created_at) }}</h3>
+                                            {{ nepalidate($post->created_at) }}</h3>
                                     </div>
                                 </div>
                             </a>
@@ -69,16 +69,16 @@
                 </div>
 
                 <div class="space-y-1 lg:space-y-0 ">
-                    @foreach ($newses->slice(1, 6) as $news)
-                        <a href="" class="flex gap-1 pt-2 lg:gap-2 lg:pt-5 hover:shadow-xl">
-                            <img class="w-[150px] h-[100px] rounded-s-lg" src="{{ Storage::url($news->image) }}"
+                    @foreach ($newses->slice(1, 6) as $post)
+                        <a href="{{ route('postShow', $post->id) }}" class="flex gap-1 pt-2 lg:gap-2 lg:pt-5 hover:shadow-xl">
+                            <img class="w-[150px] h-[100px] rounded-s-lg" src="{{ Storage::url($post->image) }}"
                                 alt="Image">
                             <div>
-                                <h1 class="font-bold default-text">{{ $news->title }}</h1>
+                                <h1 class="font-bold default-text">{{ $post->title }}</h1>
                                 <div class="flex gap-2 pt-3">
                                     <i class="fa-solid fa-calendar-days"></i>
                                     <h3 class="text-sm font-semibold default-text">
-                                        {{ nepalidate($news->created_at) }}</h3>
+                                        {{ nepalidate($post->created_at) }}</h3>
                                 </div>
                             </div>
                         </a>
@@ -102,14 +102,14 @@
                         <div class="space-y-5 lg:gap-3 lg:grid-cols-3 lg:grid">
                             <div>
                                 @foreach ($category->posts->sortByDesc('id')->slice(0, 1) as $post)
-                                    <a href="" class="space-y-1">
+                                    <a href="{{ route('postShow', $post->id) }}" class="space-y-1">
                                         <img class="h-[230px] w-[370px]" src="{{ Storage::url($post->image) }}"
                                             alt="Image">
                                         <h1 class="text-lg font-bold main">{{ $post->title }}</h1>
                                     </a>
                                 @endforeach
                                 @foreach ($category->posts->sortByDesc('id')->slice(1, 2) as $post)
-                                    <a href="" class="flex gap-1 pt-2 lg:gap-2 lg:pt-5 hover:shadow-xl">
+                                    <a href="{{ route('postShow', $post->id) }}" class="flex gap-1 pt-2 lg:gap-2 lg:pt-5 hover:shadow-xl">
                                         <img class="w-[150px] h-[100px] rounded-s-lg"
                                             src="{{ Storage::url($post->image) }}" alt="Image">
                                         <div>
@@ -125,7 +125,7 @@
                             </div>
                             <div>
                                 @foreach ($category->posts->sortByDesc('id')->slice(3, 4) as $post)
-                                    <a href="" class="flex gap-1 pt-2 lg:gap-2 lg:pt-5 hover:shadow-xl">
+                                    <a href="{{ route('postShow', $post->id) }}" class="flex gap-1 pt-2 lg:gap-2 lg:pt-5 hover:shadow-xl">
                                         <img class="w-[150px] h-[100px] rounded-s-lg"
                                             src="{{ Storage::url($post->image) }}" alt="Image">
                                         <div>
@@ -141,7 +141,7 @@
                             </div>
                             <div>
                                 @foreach ($category->posts->sortByDesc('id')->slice(7, 4) as $post)
-                                    <a href="" class="flex gap-1 pt-2 lg:gap-2 lg:pt-5 hover:shadow-xl">
+                                    <a href="{{ route('postShow', $post->id) }}" class="flex gap-1 pt-2 lg:gap-2 lg:pt-5 hover:shadow-xl">
                                         <img class="w-[150px] h-[100px] rounded-s-lg"
                                             src="{{ Storage::url($post->image) }}" alt="Image">
                                         <div>
