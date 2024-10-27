@@ -2,10 +2,10 @@
     <div class="container flex items-center justify-between pt-1 pb-2 md:pb-3">
         <div class="flex items-center">
             <div>
-                <div class="flex items-center">
+                <a href="{{ route('home') }}" class="flex items-center">
                     <img class="w-28 md:w-40 lg:w-52" src="{{ Storage::url($portal->image) }}" alt="Logo">
                     <h1 class="text-3xl font-bold main">{{ $portal->name }}</h1>
-                </div>
+                </a>
             </div>
         </div>
         <div>

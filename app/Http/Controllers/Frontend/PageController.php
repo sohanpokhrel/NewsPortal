@@ -20,11 +20,12 @@ class PageController extends BaseController
     public function categoryShow($slug)
     {       
         $category = Category::where('slug', $slug)->first();
+        $posts = $category->posts()->orderBy('id', 'desc')->paginate(10);
 
         if (!$category) {
-            abort(404); // Handle non-existent slugs
+            abort(404);
         }
         
-        return view('frontend.categoryShow', compact('category'));
+        return view('frontend.categoryShow', compact('category', 'posts'));
     }
 }
