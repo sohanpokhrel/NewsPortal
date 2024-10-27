@@ -30,6 +30,8 @@ class SectionAdResource extends Resource
                     ->maxLength(255),
                 Forms\Components\FileUpload::make('image')
                     ->required(),
+                Forms\Components\TextInput::make('link')
+                    ->required(),
                 Forms\Components\Select::make('category_id')
                     ->relationship('category', 'title')
                     ->required(),
@@ -63,7 +65,7 @@ class SectionAdResource extends Resource
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
-            ])
+            ])->defaultSort('created_at', 'desc')
             ->filters([
                 //
             ])

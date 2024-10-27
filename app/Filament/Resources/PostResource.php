@@ -110,7 +110,8 @@ class PostResource extends Resource
                     ->toggleable(isToggledHiddenByDefault: true),
             ])->defaultSort('created_at', 'desc')
             ->filters([
-                //
+                Tables\Filters\SelectFilter::make('categories')
+                    ->relationship('categories', 'title'),
             ])
             ->actions([
                 Tables\Actions\ViewAction::make(),

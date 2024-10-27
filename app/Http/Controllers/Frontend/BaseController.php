@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Models\Category;
+use App\Models\FixedAd;
 use App\Models\Portal;
 use App\Models\Post;
 use App\Models\SectionAd;
@@ -25,6 +26,8 @@ class BaseController extends Controller
 
 
         $news = Post::orderBy('id', 'desc')->get();
+
+        $FixedAds = FixedAd::orderBy('id', 'desc')->get();
         $SectionAds = SectionAd::all();
 
         View::share([
@@ -34,6 +37,7 @@ class BaseController extends Controller
             'categories' => $categories,
             'newses' => $news,
             'SectionAds' => $SectionAds,
+            'FixedAds' => $FixedAds,
         ]);
     }
 }

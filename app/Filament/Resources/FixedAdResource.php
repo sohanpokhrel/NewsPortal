@@ -30,6 +30,8 @@ class FixedAdResource extends Resource
                     ->maxLength(255),
                 Forms\Components\FileUpload::make('image')
                     ->required(),
+                Forms\Components\TextInput::make('link')
+                    ->required(),
                 Forms\Components\Select::make('status')
                     ->required()
                     ->options([
@@ -37,10 +39,6 @@ class FixedAdResource extends Resource
                         'Inactive' => 'Inactive',
                     ])
                     ->default('Inactive'),
-                Forms\Components\Select::make('category_id')
-                    ->relationship('category', 'title')
-                    ->required(),
-
             ]);
     }
 
@@ -49,8 +47,6 @@ class FixedAdResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('title')
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('category.title')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('status')
                     ->searchable(),
@@ -63,7 +59,7 @@ class FixedAdResource extends Resource
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
-            ])
+            ])->defaultSort('created_at', 'desc')
             ->filters([
                 //
             ])
