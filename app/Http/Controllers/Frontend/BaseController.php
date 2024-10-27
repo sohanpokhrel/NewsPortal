@@ -20,7 +20,7 @@ class BaseController extends Controller
         $portal = Portal::first();
         $categories = Category::limit(7)->get();
         $AllCategories = Category::all();
-        $news = Post::all();
+        $news = Post::orderBy('id', 'desc')->get();
         $SectionAds = SectionAd::all();
 
         View::share([

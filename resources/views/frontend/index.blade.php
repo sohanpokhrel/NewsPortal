@@ -10,7 +10,6 @@
                     {{-- Ads  --}}
                     @php
                         $trendingCategory = $AllCategories->where('slug', 'trending')->first();
-
                         $ad = $SectionAds->where('category_id', $trendingCategory->id ?? null)->first();
                     @endphp
 
@@ -42,8 +41,8 @@
 
                 <div class="pt-5">
                     <div class="space-y-1 lg:space-y-0 lg:gap-4 lg:grid-cols-2 lg:grid">
-                        @foreach ($newses->slice(1, 4) as $news)
-                            <a href="" class="flex gap-1 pt-2 lg:gap-2 lg:pt-5">
+                        @foreach ($newses->slice(7, 4) as $news)
+                            <a href="" class="flex gap-1 pt-2 lg:gap-2 lg:pt-5 hover:shadow-xl">
                                 <img class="w-[130px] h-[100px] rounded-s-lg" src="{{ Storage::url($news->image) }}"
                                     alt="Image">
                                 <div>
@@ -70,8 +69,8 @@
                 </div>
 
                 <div class="space-y-1 lg:space-y-0 ">
-                    @foreach ($newses->slice(1, 5) as $news)
-                        <a href="" class="flex gap-1 pt-2 lg:gap-2 lg:pt-5">
+                    @foreach ($newses->slice(1, 6) as $news)
+                        <a href="" class="flex gap-1 pt-2 lg:gap-2 lg:pt-5 hover:shadow-xl">
                             <img class="w-[150px] h-[100px] rounded-s-lg" src="{{ Storage::url($news->image) }}"
                                 alt="Image">
                             <div>
@@ -90,10 +89,30 @@
     </Section>
 
     <section>
-        <div class="container">
+        <div class="container pt-2">
+
             @foreach ($AllCategories as $category)
-                
+                @if ($category->slug !== 'trending' && $category->posts->isNotEmpty())
+                    <div>
+                        <h1 class="pl-5 text-2xl font-bold text-black">{{ $category->nep_title }}</h1>
+                        <img class="w-32" src="/storage/redline.png" alt="l">
+                        <div>
+                            @foreach ($category->posts as $post)
+                                <div class="grid gird-cols-2">
+                                    <div>
+                                        <div></div>
+                                    </div>
+                                    <div></div>
+                                    <div>
+                                        
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
             @endforeach
+
         </div>
     </section>
 </x-frontend-default>

@@ -11,7 +11,7 @@ class PageController extends BaseController
     //
     public function home()
     {
-        $mainImage = Post::first();
+        $mainImage = Post::orderBy('id', 'desc')->first();
 
         return view('frontend.index', compact('mainImage'));
     }
