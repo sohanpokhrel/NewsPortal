@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
+use App\Models\Category;
 use App\Models\Post;
 use Illuminate\Http\Request;
 
@@ -14,5 +15,16 @@ class PageController extends BaseController
         $mainImage = Post::orderBy('id', 'desc')->first();
 
         return view('frontend.index', compact('mainImage'));
+    }
+
+    public function categoryShow($slug)
+    {       
+        $category = Category::where('slug', $slug)->first();
+
+        if (!$category) {
+            abort(404); // Handle non-existent slugs
+        }
+        
+        return view('frontend.categoryShow', compact('category'));
     }
 }

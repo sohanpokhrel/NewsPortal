@@ -1,8 +1,12 @@
 <nav>
     <div class="container flex items-center justify-between pt-1 pb-2 md:pb-3">
         <div class="flex items-center">
-            <img class="w-28 md:w-40 lg:w-52" src="{{ Storage::url($portal->image) }}" alt="Logo">
-            <h1 class="text-3xl font-bold main">{{ $portal->name }}</h1>
+            <div>
+                <div class="flex items-center">
+                    <img class="w-28 md:w-40 lg:w-52" src="{{ Storage::url($portal->image) }}" alt="Logo">
+                    <h1 class="text-3xl font-bold main">{{ $portal->name }}</h1>
+                </div>
+            </div>
         </div>
         <div>
             <h1 class="font-semibold text-md md:text-xl lg:text-xl default-text">{{ nepalidate(now()) }}</h1>
@@ -24,12 +28,14 @@
 
             {{-- Sliding Menu --}}
             <div id="menu"
-                class="fixed top-0 left-0 z-30 w-2/3 h-full text-white transition-transform duration-300 transform -translate-x-full bg-red-600">
+                class="fixed top-0 left-0 z-30 w-2/3 h-full text-white transition-transform duration-300 transform -translate-x-full bg-white">
                 <div class="flex flex-col gap-4 p-6">
                     <input type="text" class="p-2 text-black rounded" placeholder="Search by editor">
-                    <a class="px-4 py-2 text-lg rounded hover:bg-yellow-500" href="">गृहपृष्ठ</a>
+                    <a class="px-4 py-2 text-lg rounded hover:bg-yellow-500 {{ request()->is('/') ? 'bg-[#f93d01] text-white' : 'text-black' }}"
+                        href="{{ route('home') }}">गृहपृष्ठ</a>
                     @foreach ($categories as $category)
-                        <a class="px-4 py-2 text-lg rounded hover:bg-yellow-500" href="">
+                        <a class="px-4 py-2 text-lg rounded hover:bg-yellow-500 {{ request()->is('category/' . $category->slug) ? 'bg-[#f93d01] text-white' : 'text-black' }}"
+                            href="{{ route('categoryShow', $category->slug) }}">
                             {{ $category->nep_title }}
                         </a>
                     @endforeach
@@ -39,11 +45,11 @@
             {{-- Menu For Large Screens --}}
             <div class="container hidden lg:pl-32 md:block">
                 <div class="flex gap-0 md:gap-2 lg:gap-3">
-                    <a class="px-3 py-1 bg-white border border-gray-300 rounded-3xl hover:bg-[#f93d01] hover:text-white"
+                    <a class="px-3 py-1 border border-gray-300 rounded-3xl hover:bg-[#f93d01] hover:text-white {{ request()->is('/') ? 'bg-[#f93d01] text-white' : 'bg-white' }}"
                         href="{{ route('home') }}">गृहपृष्ठ</a>
                     @foreach ($categories as $category)
-                        <a class="px-3 py-1 bg-white border border-gray-300 rounded-3xl hover:bg-[#f93d01] hover:text-white"
-                            href="">{{ $category->nep_title }}</a>
+                        <a class="px-3 py-1 border border-gray-300 rounded-3xl hover:bg-[#f93d01] hover:text-white {{ request()->is('category/' . $category->slug) ? 'bg-[#f93d01] text-white' : 'bg-white' }}"
+                            href="{{ route('categoryShow', $category->slug) }}">{{ $category->nep_title }}</a>
                     @endforeach
                 </div>
             </div>
