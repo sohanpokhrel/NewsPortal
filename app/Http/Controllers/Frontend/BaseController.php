@@ -19,13 +19,18 @@ class BaseController extends Controller
         //
         $portal = Portal::first();
         $categories = Category::limit(7)->get();
+
+        $subCategory = Post::first();
         $AllCategories = Category::all();
+
+
         $news = Post::orderBy('id', 'desc')->get();
         $SectionAds = SectionAd::all();
 
         View::share([
             'portal' => $portal,
             'AllCategories' => $AllCategories,
+            'subCategory' => $subCategory,
             'categories' => $categories,
             'newses' => $news,
             'SectionAds' => $SectionAds,

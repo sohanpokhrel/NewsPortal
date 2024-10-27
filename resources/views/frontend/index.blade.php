@@ -94,20 +94,67 @@
             @foreach ($AllCategories as $category)
                 @if ($category->slug !== 'trending' && $category->posts->isNotEmpty())
                     <div>
-                        <h1 class="pl-5 text-2xl font-bold text-black">{{ $category->nep_title }}</h1>
-                        <img class="w-32" src="/storage/redline.png" alt="l">
-                        <div>
-                            @foreach ($category->posts as $post)
-                                <div class="grid gird-cols-2">
-                                    <div>
-                                        <div></div>
-                                    </div>
-                                    <div></div>
-                                    <div>
-                                        
-                                    </div>
-                                </div>
-                            @endforeach
+                        <div class="py-3">
+                            <h1 class="pl-5 text-2xl font-bold text-black">{{ $category->nep_title }}</h1>
+                            <img class="w-32" src="/storage/redline.png" alt="l">
+                        </div>
+
+                        <div class="space-y-5 lg:gap-3 lg:grid-cols-3 lg:grid">
+                            <div>
+                                @foreach ($category->posts->sortByDesc('id')->slice(0, 1) as $post)
+                                    <a href="" class="space-y-1">
+                                        <img class="h-[230px] w-[370px]" src="{{ Storage::url($post->image) }}"
+                                            alt="Image">
+                                        <h1 class="text-lg font-bold main">{{ $post->title }}</h1>
+                                    </a>
+                                @endforeach
+                                @foreach ($category->posts->sortByDesc('id')->slice(1, 2) as $post)
+                                    <a href="" class="flex gap-1 pt-2 lg:gap-2 lg:pt-5 hover:shadow-xl">
+                                        <img class="w-[150px] h-[100px] rounded-s-lg"
+                                            src="{{ Storage::url($post->image) }}" alt="Image">
+                                        <div>
+                                            <h1 class="font-bold default-text">{{ $post->title }}</h1>
+                                            <div class="flex gap-2 pt-3">
+                                                <i class="fa-solid fa-calendar-days"></i>
+                                                <h3 class="text-sm font-semibold default-text">
+                                                    {{ nepalidate($post->created_at) }}</h3>
+                                            </div>
+                                        </div>
+                                    </a>
+                                @endforeach
+                            </div>
+                            <div>
+                                @foreach ($category->posts->sortByDesc('id')->slice(3, 4) as $post)
+                                    <a href="" class="flex gap-1 pt-2 lg:gap-2 lg:pt-5 hover:shadow-xl">
+                                        <img class="w-[150px] h-[100px] rounded-s-lg"
+                                            src="{{ Storage::url($post->image) }}" alt="Image">
+                                        <div>
+                                            <h1 class="font-bold default-text">{{ $post->title }}</h1>
+                                            <div class="flex gap-2 pt-3">
+                                                <i class="fa-solid fa-calendar-days"></i>
+                                                <h3 class="text-sm font-semibold default-text">
+                                                    {{ nepalidate($post->created_at) }}</h3>
+                                            </div>
+                                        </div>
+                                    </a>
+                                @endforeach
+                            </div>
+                            <div>
+                                @foreach ($category->posts->sortByDesc('id')->slice(7, 4) as $post)
+                                    <a href="" class="flex gap-1 pt-2 lg:gap-2 lg:pt-5 hover:shadow-xl">
+                                        <img class="w-[150px] h-[100px] rounded-s-lg"
+                                            src="{{ Storage::url($post->image) }}" alt="Image">
+                                        <div>
+                                            <h1 class="font-bold default-text">{{ $post->title }}</h1>
+                                            <div class="flex gap-2 pt-3">
+                                                <i class="fa-solid fa-calendar-days"></i>
+                                                <h3 class="text-sm font-semibold default-text">
+                                                    {{ nepalidate($post->created_at) }}</h3>
+                                            </div>
+                                        </div>
+                                    </a>
+                                @endforeach
+                            </div>
                         </div>
                     </div>
                 @endif
