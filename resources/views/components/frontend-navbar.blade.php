@@ -4,7 +4,7 @@
             <div>
                 <a href="{{ route('home') }}" class="flex items-center">
                     <img class="w-28 md:w-40 lg:w-52" src="{{ Storage::url($portal->image) }}" alt="Logo">
-                    <h1 class="text-3xl font-bold main">{{ $portal->name }}</h1>
+                    <h1 class="text-xl font-bold md:text-2xl lg:text-3xl main">{{ $portal->name }}</h1>
                 </a>
             </div>
         </div>
@@ -30,7 +30,11 @@
             <div id="menu"
                 class="fixed top-0 left-0 z-30 w-2/3 h-full text-white transition-transform duration-300 transform -translate-x-full bg-white">
                 <div class="flex flex-col gap-4 p-6">
-                    <input type="text" class="p-2 text-black rounded" placeholder="Search by editor">
+
+                    <form action="{{ route('search') }}" method="GET">
+                        <input type="text" name="q" class="p-2 text-black rounded"
+                            placeholder="समाचार खोज्नुहोस्...">
+                    </form>
                     <a class="px-4 py-2 text-lg rounded hover:bg-yellow-500 {{ request()->is('/') ? 'bg-[#f93d01] text-white' : 'text-black' }}"
                         href="{{ route('home') }}">गृहपृष्ठ</a>
                     @foreach ($categories as $category)

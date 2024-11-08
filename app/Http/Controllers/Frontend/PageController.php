@@ -32,6 +32,8 @@ class PageController extends BaseController
     public function postShow($id)
     {
         $post = Post::find($id);
+
+        $post->increment('views');
         if (!$post) {
             abort(404);
         }
@@ -57,10 +59,6 @@ class PageController extends BaseController
 
         if ($categories->count() === 1 && $posts->isEmpty()) {
             return redirect()->route('categoryShow', $categories->first()->slug);
-        }
-        
-        if ($posts->isEmpty() && $categories->isEmpty()) {
-            abort(404, 'No search results found.');
         }
 
         return view('frontend.search', compact('posts', 'categories', 'q'));
