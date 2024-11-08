@@ -31,10 +31,32 @@ class PageController extends BaseController
 
     public function postShow($id)
     {
-        $news = Post::find($id);
-        if (!$news) {
+        $post = Post::find($id);
+        if (!$post) {
             abort(404);
         }
-        return view('frontend.postShow', compact('news'));
+        return view('frontend.postShow', compact('post'));
+    }
+
+
+    public function search(Request $request)
+    {
+        $query = $request->input('query');
+        if (!$query) {
+            return redirect()->back()->with('error', 'Please enter a search term.');
+        }
+
+        $posts = Post::where('title', 'LIKE', "%{$query}%")
+            ->orWhere('description', 'LIKE', "%{$query}%")
+            ->get();
+
+        $categories = Category::where('title', 'LIKE', "%{$query}%")
+            ->get();
+
+        if ($posts->isEmpty() && $categories->isEmpty()) {
+            abort(404, 'No search results found.');
+        }
+
+        return view('frontend.search', compact('posts', 'categories', 'query'));
     }
 }

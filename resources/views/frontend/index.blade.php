@@ -3,7 +3,7 @@
         <div class="container pt-4 pb-5 lg:flex lg:gap-5">
             <div>
                 <a href="{{ route('postShow', $mainImage->id) }}">
-                    <img class="lg:h-[370px] rounded-xl lg:w-[900px]" src="{{ Storage::url($mainImage->image) }}"
+                    <img class="lg:h-[370px] object-cover rounded-xl lg:w-[900px]" src="{{ Storage::url($mainImage->image) }}"
                         alt="Hero Image">
                     <h1 class="pt-2 text-xl font-semibold lg:text-2xl lg:pt-1">{{ $mainImage->title }}</h1>
 
@@ -13,8 +13,10 @@
                         $ad = $SectionAds->where('category_id', $trendingCategory->id ?? null)->first();
                     @endphp
 
-                    @if ($ad)
-                        <img class="py-5" src="{{ Storage::url($ad->image) }}" alt="Trending Ad">
+                    @if ($ad && $ad->status == 'Active')
+                        <a href="{{ $ad->link }}" target="_blank">
+                            <img class="py-5" src="{{ Storage::url($ad->image) }}" alt="Trending Ad">
+                        </a>
                     @endif
 
 
@@ -42,7 +44,8 @@
                 <div class="pt-5">
                     <div class="space-y-1 lg:space-y-0 lg:gap-4 lg:grid-cols-2 lg:grid">
                         @foreach ($newses->slice(7, 4) as $post)
-                            <a href="{{ route('postShow', $post->id) }}" class="flex gap-1 pt-2 lg:gap-2 lg:pt-5 hover:shadow-xl">
+                            <a href="{{ route('postShow', $post->id) }}"
+                                class="flex gap-1 pt-2 lg:gap-2 lg:pt-5 hover:shadow-xl">
                                 <img class="w-[130px] h-[100px] rounded-s-lg" src="{{ Storage::url($post->image) }}"
                                     alt="Image">
                                 <div>
@@ -70,7 +73,8 @@
 
                 <div class="space-y-1 lg:space-y-0 ">
                     @foreach ($newses->slice(1, 6) as $post)
-                        <a href="{{ route('postShow', $post->id) }}" class="flex gap-1 pt-2 lg:gap-2 lg:pt-5 hover:shadow-xl">
+                        <a href="{{ route('postShow', $post->id) }}"
+                            class="flex gap-1 pt-2 lg:gap-2 lg:pt-5 hover:shadow-xl">
                             <img class="w-[150px] h-[100px] rounded-s-lg" src="{{ Storage::url($post->image) }}"
                                 alt="Image">
                             <div>
@@ -109,7 +113,8 @@
                                     </a>
                                 @endforeach
                                 @foreach ($category->posts->sortByDesc('id')->slice(1, 2) as $post)
-                                    <a href="{{ route('postShow', $post->id) }}" class="flex gap-1 pt-2 lg:gap-2 lg:pt-5 hover:shadow-xl">
+                                    <a href="{{ route('postShow', $post->id) }}"
+                                        class="flex gap-1 pt-2 lg:gap-2 lg:pt-5 hover:shadow-xl">
                                         <img class="w-[150px] h-[100px] rounded-s-lg"
                                             src="{{ Storage::url($post->image) }}" alt="Image">
                                         <div>
@@ -125,7 +130,8 @@
                             </div>
                             <div>
                                 @foreach ($category->posts->sortByDesc('id')->slice(3, 4) as $post)
-                                    <a href="{{ route('postShow', $post->id) }}" class="flex gap-1 pt-2 lg:gap-2 lg:pt-5 hover:shadow-xl">
+                                    <a href="{{ route('postShow', $post->id) }}"
+                                        class="flex gap-1 pt-2 lg:gap-2 lg:pt-5 hover:shadow-xl">
                                         <img class="w-[150px] h-[100px] rounded-s-lg"
                                             src="{{ Storage::url($post->image) }}" alt="Image">
                                         <div>
@@ -141,7 +147,8 @@
                             </div>
                             <div>
                                 @foreach ($category->posts->sortByDesc('id')->slice(7, 4) as $post)
-                                    <a href="{{ route('postShow', $post->id) }}" class="flex gap-1 pt-2 lg:gap-2 lg:pt-5 hover:shadow-xl">
+                                    <a href="{{ route('postShow', $post->id) }}"
+                                        class="flex gap-1 pt-2 lg:gap-2 lg:pt-5 hover:shadow-xl">
                                         <img class="w-[150px] h-[100px] rounded-s-lg"
                                             src="{{ Storage::url($post->image) }}" alt="Image">
                                         <div>

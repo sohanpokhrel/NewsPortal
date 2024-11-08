@@ -1,4 +1,4 @@
-<nav class="sticky top-0 z-50">
+<nav class="sticky top-0 z-50 bg-white">
     <div class="container flex items-center justify-between pt-1 pb-2 md:pb-3">
         <div class="flex items-center">
             <div>
@@ -57,28 +57,33 @@
 
         <div class="hidden mr-10 md:block md:mr-24 lg:mr-52">
             <!-- Search Button -->
-            <div class="relative">
-                <button id="search-btn" class="text-2xl text-black">
-                    <i class="fas fa-search"></i>
-                </button>
-            </div>
-
-            <!-- Fullscreen Search Bar -->
-            <div id="search-modal" class="fixed inset-0 z-40 hidden bg-black bg-opacity-50">
-                <div class="relative flex items-center justify-center h-full">
-                    <button id="close-search" class="absolute text-3xl text-white top-4 right-6 hover:text-gray-300">
-                        <i class="fas fa-times"></i>
+            <form action="{{ route('search') }}" method="GET">
+                <div class="relative">
+                    <button id="search-btn" name="query" class="text-2xl text-black">
+                        <i class="fas fa-search"></i>
                     </button>
+                </div>
 
-                    <!-- Search Bar -->
-                    <div id="search-bar"
-                        class="w-full p-4 transition-transform duration-500 transform scale-90 bg-white rounded shadow-lg opacity-0 md:w-1/2"
-                        style="transition-duration: 300ms;">
-                        <input type="text" class="w-full p-2 border border-gray-300 rounded focus:outline-none"
-                            placeholder="Search News...">
+
+                <!-- Fullscreen Search Bar -->
+                <div id="search-modal" class="fixed inset-0 z-40 hidden bg-black bg-opacity-50">
+                    <div class="relative flex items-center justify-center h-full">
+                        <button id="close-search"
+                            class="absolute text-3xl text-white top-4 right-6 hover:text-gray-300">
+                            <i class="fas fa-times"></i>
+                        </button>
+
+                        <!-- Search Bar -->
+                        <div id="search-bar"
+                            class="w-full p-4 transition-transform duration-500 transform scale-90 bg-white rounded shadow-lg opacity-0 md:w-1/2"
+                            style="transition-duration: 300ms;">
+                            <input name="query" type="text"
+                                class="w-full p-2 border border-gray-300 rounded focus:outline-none"
+                                placeholder="Search News...">
+                        </div>
                     </div>
                 </div>
-            </div>
+            </form>
         </div>
 
 
