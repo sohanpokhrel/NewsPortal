@@ -30,7 +30,7 @@
     </main>
 
     <footer>
-
+        <x-frontend-footer/>
     </footer>
 </body>
 </html>

@@ -34,10 +34,12 @@
                     <a class="px-4 py-2 text-lg rounded hover:bg-yellow-500 {{ request()->is('/') ? 'bg-[#f93d01] text-white' : 'text-black' }}"
                         href="{{ route('home') }}">गृहपृष्ठ</a>
                     @foreach ($categories as $category)
-                        <a class="px-4 py-2 text-lg rounded hover:bg-yellow-500 {{ request()->is('category/' . $category->slug) ? 'bg-[#f93d01] text-white' : 'text-black' }}"
-                            href="{{ route('categoryShow', $category->slug) }}">
-                            {{ $category->nep_title }}
-                        </a>
+                        @if ($category->title != 'News')
+                            <a class="px-4 py-2 text-lg rounded hover:bg-yellow-500 {{ request()->is('category/' . $category->slug) ? 'bg-[#f93d01] text-white' : 'text-black' }}"
+                                href="{{ route('categoryShow', $category->slug) }}">
+                                {{ $category->nep_title }}
+                            </a>
+                        @endif
                     @endforeach
                 </div>
             </div>
@@ -48,8 +50,10 @@
                     <a class="px-3 py-1 border border-gray-300 rounded-3xl hover:bg-[#f93d01] hover:text-white {{ request()->is('/') ? 'bg-[#f93d01] text-white' : 'bg-white' }}"
                         href="{{ route('home') }}">गृहपृष्ठ</a>
                     @foreach ($categories as $category)
-                        <a class="px-3 py-1 border border-gray-300 rounded-3xl hover:bg-[#f93d01] hover:text-white {{ request()->is('category/' . $category->slug) ? 'bg-[#f93d01] text-white' : 'bg-white' }}"
-                            href="{{ route('categoryShow', $category->slug) }}">{{ $category->nep_title }}</a>
+                        @if ($category->title != 'News')
+                            <a class="px-3 py-1 border border-gray-300 rounded-3xl hover:bg-[#f93d01] hover:text-white {{ request()->is('category/' . $category->slug) ? 'bg-[#f93d01] text-white' : 'bg-white' }}"
+                                href="{{ route('categoryShow', $category->slug) }}">{{ $category->nep_title }}</a>
+                        @endif
                     @endforeach
                 </div>
             </div>
@@ -58,10 +62,10 @@
         <div class="hidden mr-10 md:block md:mr-24 lg:mr-52">
             <!-- Search Button -->
             <form action="{{ route('search') }}" method="GET">
-                <div class="relative">
-                    <button id="search-btn" name="query" class="text-2xl text-black">
+                <div class="relative hover:cursor-pointer">
+                    <span id="search-btn" class="text-2xl text-black">
                         <i class="fas fa-search"></i>
-                    </button>
+                    </span>
                 </div>
 
 
@@ -77,9 +81,9 @@
                         <div id="search-bar"
                             class="w-full p-4 transition-transform duration-500 transform scale-90 bg-white rounded shadow-lg opacity-0 md:w-1/2"
                             style="transition-duration: 300ms;">
-                            <input name="query" type="text"
+                            <input name="q" type="text"
                                 class="w-full p-2 border border-gray-300 rounded focus:outline-none"
-                                placeholder="Search News...">
+                                placeholder="समाचार खोज्नुहोस्...">
                         </div>
                     </div>
                 </div>

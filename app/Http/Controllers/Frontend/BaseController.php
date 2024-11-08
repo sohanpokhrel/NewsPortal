@@ -19,7 +19,7 @@ class BaseController extends Controller
     {
         //
         $portal = Portal::first();
-        $categories = Category::limit(7)->get();
+        $categories = Category::limit(8)->get();
 
         $subCategory = Post::first();
         $AllCategories = Category::all();

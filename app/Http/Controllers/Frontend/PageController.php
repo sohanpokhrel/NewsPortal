@@ -39,24 +39,30 @@ class PageController extends BaseController
     }
 
 
+
     public function search(Request $request)
     {
-        $query = $request->input('query');
-        if (!$query) {
+        $q = $request->input('q');
+        if (!$q) {
             return redirect()->back()->with('error', 'Please enter a search term.');
         }
 
-        $posts = Post::where('title', 'LIKE', "%{$query}%")
-            ->orWhere('description', 'LIKE', "%{$query}%")
+        $categories = Category::where('title', 'LIKE', "%{$q}%")
             ->get();
 
-        $categories = Category::where('title', 'LIKE', "%{$query}%")
+        $posts = Post::where('title', 'LIKE', "%{$q}%")
+            ->orWhere('description', 'LIKE', "%{$q}%")
             ->get();
 
+
+        if ($categories->count() === 1 && $posts->isEmpty()) {
+            return redirect()->route('categoryShow', $categories->first()->slug);
+        }
+        
         if ($posts->isEmpty() && $categories->isEmpty()) {
             abort(404, 'No search results found.');
         }
 
-        return view('frontend.search', compact('posts', 'categories', 'query'));
+        return view('frontend.search', compact('posts', 'categories', 'q'));
     }
 }
