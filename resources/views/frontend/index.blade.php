@@ -2,10 +2,10 @@
     <section>
         <div class="container pt-4 pb-5 lg:flex lg:gap-5">
             <div>
-                <a href="{{ route('postShow', $mainImage->id) }}">
-                    <img class="lg:h-[370px] object-cover rounded-xl lg:w-[900px]" src="{{ Storage::url($mainImage->image) }}"
-                        alt="Hero Image">
-                    <h1 class="pt-2 text-xl font-semibold lg:text-2xl lg:pt-1">{{ $mainImage->title }}</h1>
+                <a href="{{ route('postShow', $mainImage->id ?? 'Null') }}">
+                    <img class="lg:h-[370px] object-cover rounded-xl lg:w-[900px]"
+                        src="{{ Storage::url($mainImage->image ?? 'Null') }}" alt="Hero Image">
+                    <h1 class="pt-2 text-xl font-semibold lg:text-2xl lg:pt-1">{{ $mainImage->title ?? 'Null' }}</h1>
 
                     {{-- Ads  --}}
                     @php
@@ -22,7 +22,7 @@
 
                     <div class="pt-3 default-text">
                         @php
-                            $description = $mainImage->description;
+                            $description = $mainImage->description ?? 'Null';
 
                             preg_match_all('/(?:<[^>]+>|[^<>\s]+)/', $description, $matches);
                             $words = $matches[0];
@@ -44,16 +44,16 @@
                 <div class="pt-5">
                     <div class="space-y-1 lg:space-y-0 lg:gap-4 lg:grid-cols-2 lg:grid">
                         @foreach ($newses->slice(7, 4) as $post)
-                            <a href="{{ route('postShow', $post->id) }}"
+                            <a href="{{ route('postShow', $post->id ?? 'Null') }}"
                                 class="flex gap-1 pt-2 lg:gap-2 lg:pt-5 hover:shadow-xl">
-                                <img class="w-[130px] h-[100px] rounded-s-lg" src="{{ Storage::url($post->image) }}"
-                                    alt="Image">
+                                <img class="w-[130px] h-[100px] rounded-s-lg"
+                                    src="{{ Storage::url($post->image ?? 'Null') }}" alt="Image">
                                 <div>
-                                    <h1 class="text-lg font-bold default-text">{{ $post->title }}</h1>
+                                    <h1 class="text-lg font-bold default-text">{{ $post->title ?? 'Null' }}</h1>
                                     <div class="flex gap-2 pt-3">
                                         <i class="fa-solid fa-calendar-days"></i>
                                         <h3 class="text-xs font-semibold default-text">
-                                            {{ nepalidate($post->created_at) }}</h3>
+                                            {{ nepalidate($post->created_at ?? 'Null') }}</h3>
                                     </div>
                                 </div>
                             </a>
@@ -73,16 +73,16 @@
 
                 <div class="space-y-1 lg:space-y-0 ">
                     @foreach ($newses->slice(1, 6) as $post)
-                        <a href="{{ route('postShow', $post->id) }}"
+                        <a href="{{ route('postShow', $post->id ?? 'Null') }}"
                             class="flex gap-1 pt-2 lg:gap-2 lg:pt-5 hover:shadow-xl">
-                            <img class="w-[150px] h-[100px] rounded-s-lg" src="{{ Storage::url($post->image) }}"
-                                alt="Image">
+                            <img class="w-[150px] h-[100px] rounded-s-lg"
+                                src="{{ Storage::url($post->image ?? 'Null') }}" alt="Image">
                             <div>
-                                <h1 class="font-bold default-text">{{ $post->title }}</h1>
+                                <h1 class="font-bold default-text">{{ $post->title ?? 'Null' }}</h1>
                                 <div class="flex gap-2 pt-3">
                                     <i class="fa-solid fa-calendar-days"></i>
                                     <h3 class="text-sm font-semibold default-text">
-                                        {{ nepalidate($post->created_at) }}</h3>
+                                        {{ nepalidate($post->created_at ?? 'Null') }}</h3>
                                 </div>
                             </div>
                         </a>
@@ -99,9 +99,20 @@
                 @if ($category->slug !== 'trending' && $category->posts->isNotEmpty())
                     <div>
                         <div class="py-3">
+
                             <h1 class="pl-5 text-2xl font-bold text-black">{{ $category->nep_title }}</h1>
                             <img class="w-32" src="/storage/redline.png" alt="l">
                         </div>
+
+
+                        @foreach ($SectionAds as $ad)
+                            @if ($ad->category_id == $category->id && $ad->status == 'Active')
+                                <a href="{{ $ad->link }}" target="_blank">
+                                    <img class="w-full rounded-lg pb-3 py-3 h-[200px] object-cover"
+                                        src="{{ Storage::url($ad->image) }}" alt="{{ $ad->title }}">
+                                </a>
+                            @endif
+                        @endforeach
 
                         <div class="space-y-5 lg:gap-3 lg:grid-cols-3 lg:grid">
                             <div>
@@ -130,16 +141,16 @@
                             </div>
                             <div>
                                 @foreach ($category->posts->sortByDesc('id')->slice(3, 4) as $post)
-                                    <a href="{{ route('postShow', $post->id) }}"
+                                    <a href="{{ route('postShow', $post->id ?? 'Null') }}"
                                         class="flex gap-1 pt-2 lg:gap-2 lg:pt-5 hover:shadow-xl">
                                         <img class="w-[150px] h-[100px] rounded-s-lg"
-                                            src="{{ Storage::url($post->image) }}" alt="Image">
+                                            src="{{ Storage::url($post->image ?? 'Null') }}" alt="Image">
                                         <div>
-                                            <h1 class="font-bold default-text">{{ $post->title }}</h1>
+                                            <h1 class="font-bold default-text">{{ $post->title ?? 'Null' }}</h1>
                                             <div class="flex gap-2 pt-3">
                                                 <i class="fa-solid fa-calendar-days"></i>
                                                 <h3 class="text-sm font-semibold default-text">
-                                                    {{ nepalidate($post->created_at) }}</h3>
+                                                    {{ nepalidate($post->created_at) ?? 'Null' }}</h3>
                                             </div>
                                         </div>
                                     </a>
@@ -147,16 +158,16 @@
                             </div>
                             <div>
                                 @foreach ($category->posts->sortByDesc('id')->slice(7, 4) as $post)
-                                    <a href="{{ route('postShow', $post->id) }}"
+                                    <a href="{{ route('postShow', $post->id ?? 'Null') }}"
                                         class="flex gap-1 pt-2 lg:gap-2 lg:pt-5 hover:shadow-xl">
                                         <img class="w-[150px] h-[100px] rounded-s-lg"
-                                            src="{{ Storage::url($post->image) }}" alt="Image">
+                                            src="{{ Storage::url($post->image ?? 'Null') }}" alt="Image">
                                         <div>
-                                            <h1 class="font-bold default-text">{{ $post->title }}</h1>
+                                            <h1 class="font-bold default-text">{{ $post->title ?? 'Null' }}</h1>
                                             <div class="flex gap-2 pt-3">
                                                 <i class="fa-solid fa-calendar-days"></i>
                                                 <h3 class="text-sm font-semibold default-text">
-                                                    {{ nepalidate($post->created_at) }}</h3>
+                                                    {{ nepalidate($post->created_at ?? 'Null') }}</h3>
                                             </div>
                                         </div>
                                     </a>

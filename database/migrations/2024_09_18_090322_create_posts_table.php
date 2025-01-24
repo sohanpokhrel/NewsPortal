@@ -17,6 +17,8 @@ return new class extends Migration
             $table->string('image');
             $table->integer('views')->default(0);
             $table->longText('description');
+            $table->longText('meta_keyword');
+            $table->longText('meta_description');
             $table->string('status')->default('Inactive');
             $table->timestamps();
         });

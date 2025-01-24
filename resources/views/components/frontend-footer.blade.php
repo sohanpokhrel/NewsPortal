@@ -17,15 +17,32 @@
                 <ul class="mt-3 space-y-2 text-gray-300">
                     <li><a href="{{ route('home') }}" class="hover:text-[#f93d01]">मुख्य पृष्ठ</a></li>
 
-                    @foreach ($categories->slice(0, 4) as $category)
-                        @if ($category->title != 'News')
-                            <li>
-                                <a href="{{ route('categoryShow', $category->slug) }}" class="hover:text-[#f93d01]">
-                                    {{ $category->nep_title }}
-                                </a>
-                            </li>
-                        @endif
-                    @endforeach
+                    <div class="grid grid-cols-4">
+                        <div>
+                            @foreach ($categories->slice(0, 4) as $category)
+                                @if ($category->title != 'News')
+                                    <li>
+                                        <a href="{{ route('categoryShow', $category->slug ?? 'Null') }}"
+                                            class="hover:text-[#f93d01]">
+                                            {{ $category->nep_title }}
+                                        </a>
+                                    </li>
+                                @endif
+                            @endforeach
+                        </div>
+                        <div>
+                            @foreach ($categories->slice(4, 8) as $category)
+                                @if ($category->title != 'News')
+                                    <li>
+                                        <a href="{{ route('categoryShow', $category->slug ?? 'Null') }}"
+                                            class="hover:text-[#f93d01]">
+                                            {{ $category->nep_title }}
+                                        </a>
+                                    </li>
+                                @endif
+                            @endforeach
+                        </div>
+                    </div>
                 </ul>
             </div>
 
@@ -33,23 +50,29 @@
             <div>
                 <h2 class="text-xl font-bold">सम्पर्क जानकारी</h2>
                 <ul class="mt-3 space-y-2 text-gray-300">
-                    <li>फोन: <a href="tel:{{$portal->phone}}" class="hover:text-[#f93d01]">{{$portal->phone}}</a></li>
-                    <li>इमेल: <a href="mailto:{{$portal->email}}" class="hover:text-[#f93d01]">{{$portal->email}}</a></li>
-                    <li>ठेगाना: {{$portal->address}}</li>
+                    <li>फोन: <a href="tel:{{ $portal->phone ?? 'Null' }}"
+                            class="hover:text-[#f93d01]">{{ $portal->phone ?? 'Null' }}</a></li>
+                    <li>इमेल: <a href="mailto:{{ $portal->email ?? 'Null' }}"
+                            class="hover:text-[#f93d01]">{{ $portal->email ?? 'Null' }}</a></li>
+                    <li>ठेगाना: {{ $portal->address ?? 'Null' }}</li>
                 </ul>
 
                 <!-- Social Media Links -->
                 <div class="flex mt-4 space-x-4">
-                    <a href="{{$portal->facebook}}" target="_blank" class="text-gray-400 hover:text-[#f93d01]">
+                    <a href="{{ $portal->facebook ?? 'Null' }}" target="_blank"
+                        class="text-gray-400 hover:text-[#f93d01]">
                         <i class="fab fa-facebook-f"></i>
                     </a>
-                    <a href="{{$portal->youtube}}" target="_blank" class="text-gray-400 hover:text-[#f93d01]">
+                    <a href="{{ $portal->youtube ?? 'Null' }}" target="_blank"
+                        class="text-gray-400 hover:text-[#f93d01]">
                         <i class="fab fa-youtube"></i>
                     </a>
-                    <a href="{{$portal->instagram}}" target="_blank" class="text-gray-400 hover:text-[#f93d01]">
+                    <a href="{{ $portal->instagram ?? 'Null' }}" target="_blank"
+                        class="text-gray-400 hover:text-[#f93d01]">
                         <i class="fab fa-instagram"></i>
                     </a>
-                    <a href="{{$portal->whatsapp}}" target="_blank" class="text-gray-400 hover:text-[#f93d01]">
+                    <a href="{{ $portal->whatsapp ?? 'Null' }}" target="_blank"
+                        class="text-gray-400 hover:text-[#f93d01]">
                         <i class="fab fa-whatsapp"></i>
                     </a>
                 </div>
@@ -57,8 +80,9 @@
         </div>
         <!-- Footer Bottom -->
         <div class="pt-4 mt-8 text-center text-gray-500 border-t border-gray-700">
-            <p>&copy; {{ date('Y') }} {{$portal->name}}। All Rights Reserved</p>
-            <p>Designed by <a target="_blank" href="https://www.facebook.com/share/14mQJgKfix/" class="text-blue-700 underline">Sohan Pokhrel</a></p>
+            <p>&copy; {{ date('Y') }} {{ $portal->name ?? 'Null' }}। All Rights Reserved</p>
+            <p>Designed by <a target="_blank" href="https://www.facebook.com/share/14mQJgKfix/"
+                    class="text-blue-700 underline">Sohan Pokhrel</a></p>
         </div>
     </footer>
 

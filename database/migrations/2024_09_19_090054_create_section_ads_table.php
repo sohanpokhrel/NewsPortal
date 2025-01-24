@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('title');
             $table->string('image');
             $table->foreignId('category_id')->constrained()->cascadeOnDelete();
+            $table->longText('link');
             $table->string('status')->default('Inactive');
             $table->timestamps();
         });

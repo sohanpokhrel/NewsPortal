@@ -3,8 +3,8 @@
         <div class="flex items-center">
             <div>
                 <a href="{{ route('home') }}" class="flex items-center">
-                    <img class="w-28 md:w-40 lg:w-52" src="{{ Storage::url($portal->image) }}" alt="Logo">
-                    <h1 class="text-xl font-bold md:text-2xl lg:text-3xl main">{{ $portal->name }}</h1>
+                    <img class="w-28 md:w-32 lg:w-32" src="{{ Storage::url($portal->image ?? "Null" ) }}" alt="Logo">
+                    <h1 class="text-xl font-bold md:text-2xl lg:text-3xl main">{{ $portal->name ?? "Null"  }}</h1>
                 </a>
             </div>
         </div>

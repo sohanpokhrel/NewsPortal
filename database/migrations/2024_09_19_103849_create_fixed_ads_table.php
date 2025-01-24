@@ -14,9 +14,9 @@ return new class extends Migration
         Schema::create('fixed_ads', function (Blueprint $table) {
             $table->id();
             $table->string('title');
-            $table->string('category_id');
             $table->string('status')->default('Inactive');
             $table->string('image');
+            $table->longText('link');
             $table->timestamps();
         });
     }

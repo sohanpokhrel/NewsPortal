@@ -26,11 +26,12 @@ class BaseController extends Controller
 
 
         $news = Post::orderBy('id', 'desc')->get();
+        $posts = Post::orderBy('id', 'desc')->get();
 
         $FixedAds = FixedAd::orderBy('id', 'desc')->get();
         $SectionAds = SectionAd::orderBy('id', 'desc')->get();
 
-        $randomNews = Post::orderBy('id', 'desc')->inRandomOrder()->limit(8)->get();
+        $randomNews = $posts->sortByDesc('created_at')->take(8)->shuffle();
 
         View::share([
             'portal' => $portal,

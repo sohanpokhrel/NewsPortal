@@ -36,6 +36,7 @@ class RoleResource extends Resource
                     ->maxLength(255),
                 CheckboxList::make('permissions')
                     ->searchable()
+                    ->required()
                     ->columnSpanFull()
                     ->bulkToggleable()
                     ->relationship('permissions', 'name')
