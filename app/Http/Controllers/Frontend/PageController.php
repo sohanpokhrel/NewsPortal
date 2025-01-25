@@ -63,4 +63,10 @@ class PageController extends BaseController
 
         return view('frontend.search', compact('posts', 'categories', 'q'));
     }
+
+
+    public function reporterForm()
+    {
+        return view('frontend.reporterForm');
+    }
 }
